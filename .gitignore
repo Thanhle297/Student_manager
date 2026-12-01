@@ -1,0 +1,37 @@
+# Tài liệu
+docs/
+
+# Thư viện
+node_modules/
+
+# Biến môi trường (giữ lại file mẫu .env.example)
+.env
+.env.*
+!.env.example
+
+# Build
+dist/
+build/
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dữ liệu sinh ra cho gendata (dung lượng lớn, sinh lại bằng student.py)
+gendata/output_json*/
+gendata/data_100k/
+gendata/*.zip
+gendata/results/
+
+# Log
+*.log
+npm-debug.log*
+
+# Công cụ và IDE
+.codegraph/
+.vscode/
+.idea/
+.DS_Store
