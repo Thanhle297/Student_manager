@@ -1,0 +1,37 @@
+# Chạy: docker compose up -d --build   (cần file .env cùng thư mục, xem .env.production.example)
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    # Chỉ mở trên localhost của VPS để nạp dữ liệu qua SSH tunnel, không lộ ra Internet.
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      PORT: 5000
+      MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/student_manager?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 8h
+      CORS_ORIGIN: ${CORS_ORIGIN}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    # Chỉ mở trên localhost: nginx của VPS proxy vào cổng này.
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  mongo_data:
