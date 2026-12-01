@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+
+/* Bảng màu "sổ điểm": giấy ô ly, mực xanh, mực đỏ chấm điểm, bút dạ vàng. */
+@theme {
+  --color-paper: #f4f7f5;
+  --color-sheet: #fcfdfc;
+  --color-rule: #d9e4e0;
+  --color-rule-strong: #b9c9c4;
+  --color-ink: #17202e;
+  --color-muted: #566272;
+  --color-bluink: #1e3a8a;
+  --color-bluink-dark: #162c6b;
+  --color-redink: #c23b2e;
+  --color-redink-soft: #f8e4e1;
+  --color-marker: #f3d95b;
+  --color-pass: #2f6b4f;
+  --color-pass-soft: #e0efe7;
+
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--color-paper);
+    /* Lưới ô ly 28px, rất nhạt để không tranh với dữ liệu. */
+    background-image:
+      linear-gradient(var(--color-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bluink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-marker);
+  }
+}
+
+@layer components {
+  /* Hai nét lề đỏ như lề vở: một nét đậm, một khoảng hở, một nét mảnh. */
+  .margin-rule {
+    border-right: 1px solid var(--color-redink);
+    box-shadow:
+      3px 0 0 var(--color-paper),
+      4px 0 0 var(--color-redink);
+  }
+  .margin-rule-left {
+    border-left: 1px solid var(--color-redink);
+    box-shadow:
+      -3px 0 0 var(--color-sheet),
+      -4px 0 0 var(--color-redink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Một khoảnh khắc chuyển động duy nhất: dấu điểm chữ hiện lần lượt ở trang đăng nhập. */
+@keyframes stamp-in {
+  from { opacity: 0; transform: translateY(6px) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
+}
+.stamp-in {
+  opacity: 0;
+  animation: stamp-in 0.5s ease-out forwards;
+}
